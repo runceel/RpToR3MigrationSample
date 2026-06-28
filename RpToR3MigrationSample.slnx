@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/After/">
+    <Project Path="After/Reactive.Todo.Main/Reactive.Todo.Main.csproj" />
+    <Project Path="After/Reactive.Todo/Reactive.Todo.csproj" />
+  </Folder>
+  <Folder Name="/Before/">
+    <Project Path="Before/Reactive.Todo.Main/Reactive.Todo.Main.csproj" />
+    <Project Path="Before/Reactive.Todo/Reactive.Todo.csproj" />
+  </Folder>
+</Solution>
