@@ -3,6 +3,7 @@ using Prism.Ioc;
 using Prism.Modularity;
 using Reactive.Todo.Main.Models;
 using Prism.Navigation.Regions;
+using Reactive.Bindings.R3.Notifiers;
 
 namespace Reactive.Todo.Main
 {
@@ -19,6 +20,7 @@ namespace Reactive.Todo.Main
         public void RegisterTypes(IContainerRegistry containerRegistry)
         {
             containerRegistry.RegisterSingleton<TodoApp>();
+            containerRegistry.RegisterSingleton<IMessageBroker, MessageBroker>();
         }
     }
 }
