@@ -1,13 +1,11 @@
-﻿using Prism.Commands;
-using Prism.Mvvm;
-using Reactive.Bindings;
-using Reactive.Bindings.Extensions;
+﻿using Prism.Mvvm;
+using R3;
+using Reactive.Bindings.R3;
 using Reactive.Todo.Main.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
-using System.Reactive.Linq;
 
 namespace Reactive.Todo.Main.ViewModels
 {
@@ -15,24 +13,24 @@ namespace Reactive.Todo.Main.ViewModels
     {
         private readonly TodoApp _todoApp;
 
-        public ReactiveProperty<string> Input { get; }
+        public BindableReactiveProperty<string> Input { get; }
 
         public ReactiveCommand AddCommand { get; }
         public ReactiveCommand CompleteAllCommand { get; }
-        public ReadOnlyReactivePropertySlim<bool> IsCompletedAllItems => _todoApp.IsCompletedAllItems;
+        public IReadOnlyBindableReactiveProperty<bool> IsCompletedAllItems => _todoApp.IsCompletedAllItems;
 
         public InputViewModel(TodoApp todoApp)
         {
             _todoApp = todoApp;
 
-            Input = new ReactiveProperty<string>();
-            AddCommand = new ReactiveCommand()
-                .WithSubscribe(AddTodoItem)
-                .AddTo(Disposables);
+            Input = new BindableReactiveProperty<string>();
+            AddCommand = new ReactiveCommand();
+            AddCommand.Subscribe(_ => AddTodoItem()).AddTo(ref Disposables);
+            Disposables.Add(AddCommand);
 
-            CompleteAllCommand = new ReactiveCommand()
-                .WithSubscribe(() => _todoApp.CompleteAll())
-                .AddTo(Disposables);
+            CompleteAllCommand = new ReactiveCommand();
+            CompleteAllCommand.Subscribe(_ => _todoApp.CompleteAll()).AddTo(ref Disposables);
+            Disposables.Add(CompleteAllCommand);
         }
 
         private void AddTodoItem()
